@@ -86,7 +86,7 @@ A aplicação estará disponível em **http://localhost:3000**
 
 > O TypeORM com `synchronize: true` criará as tabelas automaticamente na primeira execução.
 
-## 👥 Integrantes
+## Integrantes
 
 | Nome | Matrícula |
 |------|-----------|
