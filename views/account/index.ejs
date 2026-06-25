@@ -1,0 +1,136 @@
+<div class="page-header">
+  <h1>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    Minha Conta
+  </h1>
+</div>
+
+<% if (typeof sucesso !== 'undefined' && sucesso) { %>
+  <div class="alert alert-success">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+    <%= sucesso %>
+  </div>
+<% } %>
+
+<div class="profile-grid">
+  <!-- Avatar / Resumo -->
+  <div>
+    <div class="profile-avatar-block">
+      <div class="profile-avatar-big"><%= perfil.nome_completo.charAt(0).toUpperCase() %></div>
+      <div class="profile-name"><%= perfil.nome_completo %></div>
+      <div class="profile-email"><%= perfil.email %></div>
+      <div class="text-muted" style="font-size:.78rem">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Membro desde <%= new Date(perfil.data_cadastro).toLocaleDateString('pt-BR') %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulários -->
+  <div>
+    <!-- Editar Perfil -->
+    <div class="form-card" style="margin-bottom:1.5rem">
+      <h3 style="margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;font-size:1rem">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Editar Perfil
+      </h3>
+
+      <% if (typeof erroPerfil !== 'undefined' && erroPerfil) { %>
+        <div class="alert alert-error">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <%= erroPerfil %>
+        </div>
+      <% } %>
+
+      <form action="/conta/perfil" method="POST">
+        <div class="form-group">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Nome completo
+          </label>
+          <input type="text" name="nome" value="<%= perfil.nome_completo %>" required />
+        </div>
+        <div class="form-group">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+            E-mail
+          </label>
+          <input type="email" name="email" value="<%= perfil.email %>" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/></svg>
+            Salvar alterações
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Alterar Senha -->
+    <div class="form-card">
+      <h3 style="margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem;font-size:1rem">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Alterar Senha
+      </h3>
+
+      <% if (typeof erroSenha !== 'undefined' && erroSenha) { %>
+        <div class="alert alert-error">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <%= erroSenha %>
+        </div>
+      <% } %>
+
+      <form action="/conta/senha" method="POST">
+        <div class="form-group">
+          <label>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Senha atual
+          </label>
+          <input type="password" name="senha_atual" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label>Nova senha</label>
+          <input type="password" name="nova_senha" placeholder="Mínimo 6 caracteres" required minlength="6" />
+        </div>
+        <div class="form-group">
+          <label>Confirmar nova senha</label>
+          <input type="password" name="confirma_senha" placeholder="Repita a nova senha" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+            Alterar senha
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Zona de Perigo -->
+<div class="danger-zone">
+  <h3>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    Zona de Perigo
+  </h3>
+  <p>Ao excluir sua conta, todos os seus dados serão permanentemente removidos. Esta ação não pode ser desfeita.</p>
+
+  <% if (typeof erroDangerZone !== 'undefined' && erroDangerZone) { %>
+    <div class="alert alert-error" style="margin-bottom:1rem">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <%= erroDangerZone %>
+    </div>
+  <% } %>
+
+  <form action="/conta/excluir" method="POST"
+    onsubmit="return confirm('Tem certeza? Esta ação é irreversível e excluirá todos os seus dados.')">
+    <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
+      <input type="password" name="senha_confirmacao" placeholder="Digite sua senha para confirmar"
+        required style="flex:1;min-width:200px;padding:.5rem .8rem;background:var(--bg-2);border:1px solid rgba(245,101,101,.4);border-radius:var(--radius);color:var(--text)" />
+      <button type="submit" class="btn btn-danger btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V4h6v2"/></svg>
+        Excluir minha conta
+      </button>
+    </div>
+  </form>
+</div>

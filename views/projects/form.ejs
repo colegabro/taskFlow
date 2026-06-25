@@ -1,0 +1,66 @@
+<div class="page-header">
+  <h1>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <%= projeto ? 'Editar Projeto' : 'Novo Projeto' %>
+  </h1>
+</div>
+
+<% if (typeof erro !== 'undefined' && erro) { %>
+  <div class="alert alert-error">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <%= erro %>
+  </div>
+<% } %>
+
+<div class="form-card">
+  <form action="<%= projeto ? '/projetos/' + projeto.id_projeto + '/editar' : '/projetos' %>" method="POST">
+    <div class="form-group">
+      <label>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+        Nome do Projeto *
+      </label>
+      <input type="text" name="nome" value="<%= projeto ? projeto.nome : '' %>" placeholder="Ex: Site Institucional" required />
+    </div>
+    <div class="form-group">
+      <label>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Descrição
+      </label>
+      <textarea name="descricao" rows="3" placeholder="Descreva o objetivo do projeto..."><%= projeto ? projeto.descricao : '' %></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Data de Início
+        </label>
+        <input type="date" name="data_inicio" value="<%= projeto ? projeto.data_inicio : '' %>" />
+      </div>
+      <div class="form-group">
+        <label>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Data de Término
+        </label>
+        <input type="date" name="data_termino" value="<%= projeto ? projeto.data_termino : '' %>" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Status
+      </label>
+      <select name="status">
+        <% statusOpcoes.forEach(function(s) { %>
+          <option value="<%= s %>" <%= projeto && projeto.status === s ? 'selected' : '' %>><%= s.replace(/_/g, ' ') %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-actions">
+      <a href="/projetos" class="btn btn-ghost">Cancelar</a>
+      <button type="submit" class="btn btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Salvar
+      </button>
+    </div>
+  </form>
+</div>

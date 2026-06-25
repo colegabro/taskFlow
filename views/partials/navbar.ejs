@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="/dashboard">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/>
+        <rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>
+      </svg>
+      TaskFlow
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <% if (typeof usuario !== 'undefined' && usuario) { %>
+      <a href="/projetos" class="navbar-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Projetos
+      </a>
+      <a href="/conta" class="navbar-link">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        Conta
+      </a>
+      <span class="navbar-user">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <%= usuario.nome.split(' ')[0] %>
+      </span>
+      <a href="/auth/logout" class="btn btn-ghost btn-sm">Sair</a>
+    <% } else { %>
+      <a href="/auth/login" class="navbar-link">Entrar</a>
+      <a href="/auth/cadastro" class="btn btn-primary btn-sm">Cadastrar</a>
+    <% } %>
+  </div>
+</nav>

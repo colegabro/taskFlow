@@ -1,0 +1,83 @@
+<div class="page-header">
+  <div>
+    <h1>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <%= tarefa.titulo %>
+    </h1>
+    <div style="display:flex;gap:.5rem;margin-top:.4rem">
+      <span class="badge badge-prioridade-<%= tarefa.prioridade %>"><%= tarefa.prioridade %></span>
+      <span class="badge badge-status-<%= tarefa.status %>"><%= tarefa.status.replace(/_/g, ' ') %></span>
+    </div>
+  </div>
+  <a href="/projetos/<%= projetoId %>" class="btn btn-ghost btn-sm">← Voltar ao Projeto</a>
+</div>
+
+<div class="task-detail">
+  <% if (tarefa.descricao) { %>
+    <div class="task-detail-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+      <span><%= tarefa.descricao %></span>
+    </div>
+  <% } %>
+  <% if (tarefa.data_vencimento) { %>
+    <div class="task-detail-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Vencimento: <strong><%= tarefa.data_vencimento %></strong></span>
+    </div>
+  <% } %>
+  <% if (tarefa.responsavel) { %>
+    <div class="task-detail-row">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Responsável: <strong><%= tarefa.responsavel.nome_completo %></strong></span>
+    </div>
+  <% } %>
+
+  <form action="/projetos/<%= projetoId %>/tarefas/<%= tarefa.id_tarefa %>/status" method="POST" class="status-form">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <label>Alterar status:</label>
+    <select name="status" onchange="this.form.submit()">
+      <% ['a_fazer','em_andamento','concluida'].forEach(function(s) { %>
+        <option value="<%= s %>" <%= tarefa.status === s ? 'selected' : '' %>><%= s.replace(/_/g, ' ') %></option>
+      <% }) %>
+    </select>
+  </form>
+</div>
+
+<!-- Comentários -->
+<section class="section">
+  <div class="section-header">
+    <h2>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Comentários (<%= tarefa.comentarios ? tarefa.comentarios.length : 0 %>)
+    </h2>
+  </div>
+
+  <% if (!tarefa.comentarios || tarefa.comentarios.length === 0) { %>
+    <p class="text-muted" style="margin-bottom:1rem">Nenhum comentário ainda. Seja o primeiro!</p>
+  <% } else { %>
+    <div class="comments-list">
+      <% tarefa.comentarios.forEach(function(c) { %>
+        <div class="comment">
+          <div class="comment-header">
+            <span class="comment-author">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+              <%= c.autor.nome_completo %>
+            </span>
+            <span class="comment-date"><%= new Date(c.data_hora).toLocaleString('pt-BR') %></span>
+          </div>
+          <p class="comment-body"><%= c.texto %></p>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <form action="/projetos/<%= projetoId %>/tarefas/<%= tarefa.id_tarefa %>/comentarios" method="POST" class="comment-form">
+    <textarea name="texto" placeholder="Adicione um comentário... Use @nome para mencionar alguém" rows="3" required></textarea>
+    <div style="display:flex;justify-content:flex-end">
+      <button type="submit" class="btn btn-primary btn-sm">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Comentar
+      </button>
+    </div>
+  </form>
+</section>
